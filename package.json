@@ -1,0 +1,34 @@
+{
+  "name": "qa-ai-pipeline",
+  "version": "1.0.0",
+  "description": "AI-powered QA automation pipeline — user story → Claude API → Playwright → Jenkins → S3",
+  "scripts": {
+    "generate:tests": "python3 src/generate_tests.py",
+    "generate:playwright": "python3 src/generate_playwright.py",
+    "test": "npx playwright test",
+    "test:shard1": "npx playwright test --shard=1/5",
+    "test:shard2": "npx playwright test --shard=2/5",
+    "test:shard3": "npx playwright test --shard=3/5",
+    "test:shard4": "npx playwright test --shard=4/5",
+    "test:shard5": "npx playwright test --shard=5/5",
+    "report:merge": "npx playwright merge-reports --reporter html ./blob-report",
+    "report:upload": "python3 src/upload_reports.py",
+    "jenkins:up": "docker-compose up -d",
+    "jenkins:down": "docker-compose down",
+    "jenkins:logs": "docker-compose logs -f jenkins",
+    "pipeline:full": "npm run generate:tests && npm run generate:playwright && npm test && npm run report:upload"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.60.0",
+    "@types/node": "^20.0.0",
+    "typescript": "^5.0.0"
+  },
+  "main": "index.js",
+  "directories": {
+    "test": "tests"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs"
+}

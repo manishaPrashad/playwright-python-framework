@@ -1,0 +1,121 @@
+{
+  "feature": "Login Feature",
+  "test_cases": [
+    {
+      "id": "TC001",
+      "title": "Valid email and password",
+      "priority": "High",
+      "type": "Positive",
+      "preconditions": [],
+      "steps": [
+        "Step 1: Navigate to the login page https://demo.playwright.dev/todomvc/login",
+        "Step 2: Enter valid email",
+        "Step 3: Enter valid password",
+        "Step 4: Click on the Login button"
+      ],
+      "expected_result": "Redirected to dashboard",
+      "test_data": {}
+    },
+    {
+      "id": "TC002",
+      "title": "Invalid password",
+      "priority": "High",
+      "type": "Negative",
+      "preconditions": [],
+      "steps": [
+        "Step 1: Navigate to the login page https://demo.playwright.dev/todomvc/login",
+        "Step 2: Enter valid email",
+        "Step 3: Enter invalid password",
+        "Step 4: Click on the Login button"
+      ],
+      "expected_result": "Error message 'Invalid credentials'",
+      "test_data": {}
+    },
+    {
+      "id": "TC003",
+      "title": "Empty email field",
+      "priority": "Medium",
+      "type": "Negative",
+      "preconditions": [],
+      "steps": [
+        "Step 1: Navigate to the login page https://demo.playwright.dev/todomvc/login",
+        "Step 2: Leave email field empty",
+        "Step 3: Enter valid password",
+        "Step 4: Click on the Login button"
+      ],
+      "expected_result": "Validation error 'Email is required'",
+      "test_data": {}
+    },
+    {
+      "id": "TC004",
+      "title": "Empty password field",
+      "priority": "Medium",
+      "type": "Negative",
+      "preconditions": [],
+      "steps": [
+        "Step 1: Navigate to the login page https://demo.playwright.dev/todomvc/login",
+        "Step 2: Enter valid email",
+        "Step 3: Leave password field empty",
+        "Step 4: Click on the Login button"
+      ],
+      "expected_result": "Validation error 'Password is required'",
+      "test_data": {}
+    },
+    {
+      "id": "TC005",
+      "title": "Invalid email format",
+      "priority": "Medium",
+      "type": "Negative",
+      "preconditions": [],
+      "steps": [
+        "Step 1: Navigate to the login page https://demo.playwright.dev/todomvc/login",
+        "Step 2: Enter invalid email format",
+        "Step 3: Enter valid password",
+        "Step 4: Click on the Login button"
+      ],
+      "expected_result": "Validation error 'Email is required'",
+      "test_data": {}
+    },
+    {
+      "id": "TC006",
+      "title": "Forgot password link",
+      "priority": "Low",
+      "type": "Positive",
+      "preconditions": [],
+      "steps": [
+        "Step 1: Navigate to the login page https://demo.playwright.dev/todomvc/login",
+        "Step 2: Click on the Forgot password link"
+      ],
+      "expected_result": "Redirected to /reset-password",
+      "test_data": {}
+    },
+    {
+      "id": "TC007",
+      "title": "Remember me checkbox",
+      "priority": "Low",
+      "type": "Positive",
+      "preconditions": [],
+      "steps": [
+        "Step 1: Navigate to the login page https://demo.playwright.dev/todomvc/login",
+        "Step 2: Check the Remember me checkbox",
+        "Step 3: Click on the Login button"
+      ],
+      "expected_result": "Session persists after browser close",
+      "test_data": {}
+    },
+    {
+      "id": "TC008",
+      "title": "Account locked after 5 failed attempts",
+      "priority": "High",
+      "type": "Negative",
+      "preconditions": [],
+      "steps": [
+        "Step 1: Navigate to the login page https://demo.playwright.dev/todomvc/login",
+        "Step 2-6: Enter invalid credentials and attempt to log in (5 times)",
+        "Step 7: Attempt to log in again"
+      ],
+      "expected_result": "Account locked message shown",
+      "test_data": {}
+    }
+  ]
+}
